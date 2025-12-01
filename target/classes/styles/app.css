@@ -1,0 +1,17 @@
+.root {
+    -fx-font-family: "Segoe UI", "Tahoma", "Arial";
+    -fx-font-size: 12px;
+}
+
+.list-cell {
+    -fx-padding: 6 10 6 10;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #2a72d4;
+    -fx-text-fill: white;
+}
+
+.list-view .list-cell {
+    -fx-text-fill: black;
+}

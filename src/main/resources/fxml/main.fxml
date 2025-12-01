@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.fitnessplanner.controller.MainController">
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #2b5797; -fx-padding: 10;">
+            <Label text="Планировщик тренировок" style="-fx-font-size:20px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <HBox spacing="8">
+                <Button text="Добавить тренировку" onAction="#onNewWorkout" />
+                <Button text="Добавить упражнение" onAction="#onAddExercise" />
+                <Button text="Редактировать" onAction="#onEditWorkout" />
+                <Button text="Удалить" onAction="#onDeleteWorkout" />
+                <Button text="Статистика" onAction="#onStatistics" />
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" text="Пользователь: -" style="-fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane orientation="HORIZONTAL">
+            <!-- Left: List of workouts (карточки) -->
+            <AnchorPane prefWidth="420">
+                <VBox spacing="8" AnchorPane.topAnchor="8" AnchorPane.leftAnchor="8" AnchorPane.rightAnchor="8" AnchorPane.bottomAnchor="8">
+                    <Label text="Тренировки" style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+                    <ListView fx:id="workoutList" prefHeight="600.0" />
+                </VBox>
+            </AnchorPane>
+
+            <!-- Right: Details -->
+            <AnchorPane prefWidth="520">
+                <VBox spacing="8" AnchorPane.topAnchor="8" AnchorPane.leftAnchor="8" AnchorPane.rightAnchor="8" AnchorPane.bottomAnchor="8">
+                    <Label text="Детали тренировки" style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+                    <TextArea fx:id="detailsArea" editable="false" wrapText="true" prefHeight="520"/>
+                </VBox>
+            </AnchorPane>
+        </SplitPane>
+    </center>
+</BorderPane>
